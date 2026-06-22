@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+{% block title %}Tickets{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+
+<a href="{{ base }}/jobs/create" class="btn">+ Nouveau ticket</a>
+
+<table>
+    <thead>
+        <tr><th>#</th><th>Titre</th><th>Projet</th><th>Technicien</th><th>Statut</th><th>Priorité</th><th>Échéance</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    {% for j in jobs %}
+    <tr>
+        <td>{{ j.Pk }}</td>
+        <td>{{ j.Titre }}</td>
+        <td>{{ j.ProjetIdent ?? '—' }}</td>
+        <td>{{ j.TechsNoms ?? '—' }}</td>
+        <td>{{ statuts[j.Statut] }}</td>
+        <td>{{ prios[j.Prior] }}</td>
+        <td>{{ j.Dech ?? '—' }}</td>
+        <td>
+            <a href="{{ base }}/jobs/edit/{{ j.Pk }}" class="btn btn-sm">Modifier</a>
+            <form method="post" action="{{ base }}/jobs/delete/{{ j.Pk }}" style="display:inline"
+                  onsubmit="return confirm('Supprimer ce ticket ?')">
+                <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="8">Aucun ticket enregistré.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

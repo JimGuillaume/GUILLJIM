@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+
+{% if errors is defined %}
+<ul class="errors">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+{% endif %}
+
+<form method="post">
+    <label>Identifiant
+        <input type="text" name="ident" value="{{ item.Ident ?? item.ident ?? '' }}" required autofocus>
+    </label>
+    <label>Description
+        <textarea name="descr">{{ item.Descr ?? item.descr ?? '' }}</textarea>
+    </label>
+    <label>Date de début
+        <input type="date" name="dstart" value="{{ item.Dstart ?? item.dstart ?? '' }}" required>
+    </label>
+    <label>Clôture estimée
+        <input type="date" name="dclot_est" value="{{ item.DClotEst ?? item.dclot_est ?? '' }}" required>
+    </label>
+    <label>Budget (€)
+        <input type="number" step="0.01" name="budget" value="{{ item.Budget ?? item.budget ?? '' }}">
+    </label>
+    <button type="submit" class="btn">Enregistrer</button>
+    <a href="{{ base }}/projets" class="btn btn-secondary">Annuler</a>
+</form>
+
+{% if jobs is defined %}
+<section>
+    <h2>Tickets ({{ jobs|length }})</h2>
+    <a href="{{ base }}/jobs/create?fk_projet={{ item.Pk }}" class="btn btn-sm">+ Nouveau ticket</a>
+    <table>
+        <thead>
+            <tr><th>#</th><th>Titre</th><th>Technicien</th><th>Statut</th><th>Priorité</th><th>Échéance</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        {% for j in jobs %}
+        <tr>
+            <td>{{ j.Pk }}</td>
+            <td>{{ j.Titre }}</td>
+            <td>{{ j.TechsNoms ?? '—' }}</td>
+            <td>{{ statuts[j.Statut] }}</td>
+            <td>{{ prios[j.Prior] }}</td>
+            <td>{{ j.Dech ?? '—' }}</td>
+            <td>
+                <a href="{{ base }}/jobs/edit/{{ j.Pk }}" class="btn btn-sm">Modifier</a>
+                <form method="post" action="{{ base }}/jobs/delete/{{ j.Pk }}" style="display:inline"
+                      onsubmit="return confirm('Supprimer ce ticket ?')">
+                    <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7">Aucun ticket pour ce projet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endif %}
+{% endblock %}

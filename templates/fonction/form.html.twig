@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+
+{% if errors is defined %}
+<ul class="errors">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+{% endif %}
+
+<form method="post">
+    <label>Description
+        <input type="text" name="descr" value="{{ item.Descr ?? item.descr ?? '' }}" required autofocus>
+    </label>
+    <label>Niveau
+        <input type="number" name="niveau" value="{{ item.Niveau ?? item.niveau ?? 1 }}" min="1" max="10">
+    </label>
+    <button type="submit" class="btn">Enregistrer</button>
+    <a href="{{ base }}/fonctions" class="btn btn-secondary">Annuler</a>
+</form>
+{% endblock %}

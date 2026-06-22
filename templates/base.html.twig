@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}GUILLJIM{% endblock %}</title>
+    <link rel="stylesheet" href="{{ base }}/css/app.css">
+    {% block stylesheets %}{% endblock %}
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="sidebar-brand">GUILLJIM</div>
+        <nav class="sidebar-nav">
+            <a href="{{ base }}/">Accueil</a>
+            <a href="{{ base }}/users">Utilisateurs</a>
+            <a href="{{ base }}/fonctions">Fonctions</a>
+            <a href="{{ base }}/tech">Techniciens</a>
+            <a href="{{ base }}/projets">Projets</a>
+            <a href="{{ base }}/jobs">Tickets</a>
+        </nav>
+        <div class="sidebar-footer">
+            <span class="auth-info">{{ authLogin }}</span>
+            <a href="#" id="logout-link">Quitter</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        {% if flash %}
+            <div class="flash flash-{{ flash.type }}">{{ flash.message }}</div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</div>
+
+<script>
+document.getElementById('logout-link').addEventListener('click', function(e) {
+    e.preventDefault();
+    if (confirm('Voulez-vous vraiment quitter ?')) {
+        window.location.href = '{{ base }}/logout';
+    }
+});
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

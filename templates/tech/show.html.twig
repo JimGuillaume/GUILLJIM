@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ tech.Pren }} {{ tech.Nom }}{% endblock %}
+{% block content %}
+<a href="{{ base }}/tech" class="btn btn-sm">&larr; Retour aux techniciens</a>
+
+<h1>{{ tech.Pren }} {{ tech.Nom }}</h1>
+
+<table class="detail-meta">
+    <tr><th>Email</th>     <td>{{ tech.Email }}</td></tr>
+    <tr><th>Fonctions</th> <td>{{ tech.FonctionsDescr ?? '—' }}</td></tr>
+    <tr><th>Actif</th>     <td>{{ tech.Actif ? 'Oui' : 'Non' }}</td></tr>
+</table>
+
+<h2>Tickets ({{ jobs|length }})</h2>
+
+<table>
+    <thead>
+        <tr><th>#</th><th>Titre</th><th>Projet</th><th>Statut</th><th>Priorité</th><th>Échéance</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    {% for j in jobs %}
+    <tr>
+        <td>{{ j.Pk }}</td>
+        <td>{{ j.Titre }}</td>
+        <td>{{ j.ProjetIdent ?? '—' }}</td>
+        <td>{{ statuts[j.Statut] }}</td>
+        <td>{{ prios[j.Prior] }}</td>
+        <td>{{ j.Dech ?? '—' }}</td>
+        <td>
+            <a href="{{ base }}/jobs/edit/{{ j.Pk }}" class="btn btn-sm">Modifier</a>
+            <form method="post" action="{{ base }}/jobs/delete/{{ j.Pk }}" style="display:inline"
+                  onsubmit="return confirm('Supprimer ce ticket ?')">
+                <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7">Aucun ticket assigné à ce technicien.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

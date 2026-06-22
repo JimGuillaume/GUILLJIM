@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+{% block title %}Fonctions{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+
+<a href="{{ base }}/fonctions/create" class="btn">+ Nouvelle fonction</a>
+
+<table>
+    <thead><tr><th>#</th><th>Description</th><th>Niveau</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for f in fonctions %}
+    <tr>
+        <td>{{ f.Pk }}</td>
+        <td>{{ f.Descr }}</td>
+        <td>{{ f.Niveau }}</td>
+        <td>
+            <a href="{{ base }}/fonctions/edit/{{ f.Pk }}" class="btn btn-sm">Modifier</a>
+            <form method="post" action="{{ base }}/fonctions/delete/{{ f.Pk }}" style="display:inline"
+                  onsubmit="return confirm('Supprimer cette fonction ?')">
+                <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">Aucune fonction enregistrée.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

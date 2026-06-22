@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+{% block title %}Projets{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+
+<a href="{{ base }}/projets/create" class="btn">+ Nouveau projet</a>
+
+<table>
+    <thead><tr><th>#</th><th>Identifiant</th><th>Description</th><th>Début</th><th>Clôture est.</th><th>Budget</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for p in projets %}
+    <tr>
+        <td>{{ p.Pk }}</td>
+        <td>{{ p.Ident }}</td>
+        <td>{{ p.Descr ?? '—' }}</td>
+        <td>{{ p.Dstart ?? '—' }}</td>
+        <td>{{ p.DClotEst ?? '—' }}</td>
+        <td>{{ p.Budget is not null ? p.Budget ~ ' €' : '—' }}</td>
+        <td>
+            <a href="{{ base }}/projets/{{ p.Pk }}" class="btn btn-sm">Tickets</a>
+            <a href="{{ base }}/projets/edit/{{ p.Pk }}" class="btn btn-sm">Modifier</a>
+            <form method="post" action="{{ base }}/projets/delete/{{ p.Pk }}" style="display:inline"
+                  onsubmit="return confirm('Supprimer ce projet ?')">
+                <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7">Aucun projet enregistré.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

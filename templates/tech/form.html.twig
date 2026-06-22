@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+
+{% if errors is defined %}
+<ul class="errors">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+{% endif %}
+
+<form method="post">
+    <label>Nom
+        <input type="text" name="nom" value="{{ item.Nom ?? item.nom ?? '' }}" required autofocus>
+    </label>
+    <label>Prénom
+        <input type="text" name="pren" value="{{ item.Pren ?? item.pren ?? '' }}" required>
+    </label>
+    <label>Email
+        <input type="email" name="email" value="{{ item.Email ?? item.email ?? '' }}" required>
+    </label>
+    <fieldset>
+        <legend>Fonctions</legend>
+        {% set selected = item.fonctionIds ?? item.fk_fonctions ?? [] %}
+        {% for f in fonctions %}
+        <label class="checkbox">
+            <input type="checkbox" name="fk_fonctions[]" value="{{ f.Pk }}"
+                {% if f.Pk in selected %}checked{% endif %}>
+            {{ f.Descr }}
+        </label>
+        {% endfor %}
+    </fieldset>
+    <label class="checkbox">
+        <input type="checkbox" name="actif" value="1"
+            {% if (item.Actif ?? item.actif ?? 1) == 1 %}checked{% endif %}>
+        Actif
+    </label>
+    <button type="submit" class="btn">Enregistrer</button>
+    <a href="{{ base }}/tech" class="btn btn-secondary">Annuler</a>
+</form>
+{% endblock %}

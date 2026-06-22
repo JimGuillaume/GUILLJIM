@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil — GUILLJIM{% endblock %}
+
+{% block content %}
+<h1>Tableau de bord</h1>
+
+<div class="stats">
+    <div class="stat-card">
+        <span class="stat-value">{{ nbTech }}</span>
+        <span class="stat-label">Techniciens actifs</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-value">{{ nbJobs }}</span>
+        <span class="stat-label">Tickets ouverts</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-value">{{ nbProjets }}</span>
+        <span class="stat-label">Projets</span>
+    </div>
+</div>
+{% endblock %}

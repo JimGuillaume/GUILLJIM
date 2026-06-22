@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+{% block title %}Mot de passe{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+
+{% if errors is defined %}
+<ul class="errors">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+{% endif %}
+
+<form method="post" action="{{ base }}/users/edit/{{ user.Pk }}">
+    <label>Nouveau mot de passe
+        <input type="password" name="password" required minlength="6" autofocus>
+    </label>
+    <label>Confirmer
+        <input type="password" name="confirm" required>
+    </label>
+    <button type="submit" class="btn">Enregistrer</button>
+    <a href="{{ base }}/users" class="btn btn-secondary">Annuler</a>
+</form>
+{% endblock %}

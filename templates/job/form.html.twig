@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+
+{% if errors is defined %}
+<ul class="errors">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+{% endif %}
+
+<form method="post">
+    {% if back_projet is defined and back_projet %}
+    <input type="hidden" name="back_projet" value="{{ back_projet }}">
+    {% endif %}
+    <label>Titre
+        <input type="text" name="titre" value="{{ item.Titre ?? item.titre ?? '' }}" required autofocus>
+    </label>
+    <label>Description
+        <textarea name="descr">{{ item.Descr ?? item.descr ?? '' }}</textarea>
+    </label>
+    <label>Projet
+        <select name="fk_projet">
+            <option value="">— Aucun —</option>
+            {% for p in projets %}
+            <option value="{{ p.Pk }}"
+                {% if (item.Fk_Projet ?? item.fk_projet ?? '') == p.Pk %}selected{% endif %}>
+                {{ p.Ident }}
+            </option>
+            {% endfor %}
+        </select>
+    </label>
+    <fieldset>
+        <legend>Techniciens</legend>
+        {% set selected = item.techIds ?? item.fk_techs ?? [] %}
+        {% for t in techs %}
+        <label class="checkbox">
+            <input type="checkbox" name="fk_techs[]" value="{{ t.Pk }}"
+                {% if t.Pk in selected %}checked{% endif %}>
+            {{ t.Nom }} {{ t.Pren }}
+        </label>
+        {% endfor %}
+    </fieldset>
+    <label>Statut
+        <select name="statut">
+            {% for val, label in statuts %}
+            <option value="{{ val }}"
+                {% if (item.Statut ?? item.statut ?? 0) == val %}selected{% endif %}>
+                {{ label }}
+            </option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Priorité
+        <select name="prior">
+            {% for val, label in prios %}
+            <option value="{{ val }}"
+                {% if (item.Prior ?? item.prior ?? 2) == val %}selected{% endif %}>
+                {{ label }}
+            </option>
+            {% endfor %}
+        </select>
+    </label>
+    <label>Date de début
+        <input type="date" name="dstart" value="{{ item.Dstart ?? item.dstart ?? '' }}" required>
+    </label>
+    <label>Échéance
+        <input type="date" name="dech" value="{{ item.Dech ?? item.dech ?? '' }}" required>
+    </label>
+    <label>Date de clôture
+        <input type="date" name="dclot" value="{{ item.Dclot ?? item.dclot ?? '' }}">
+    </label>
+    <button type="submit" class="btn">Enregistrer</button>
+    <a href="{{ base }}/jobs" class="btn btn-secondary">Annuler</a>
+</form>
+{% endblock %}

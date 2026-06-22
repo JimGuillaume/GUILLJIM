@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ projet.Ident }}{% endblock %}
+{% block content %}
+<a href="{{ base }}/projets" class="btn btn-sm">&larr; Retour aux projets</a>
+
+<h1>{{ projet.Ident }}</h1>
+
+{% if projet.Descr %}
+    <p>{{ projet.Descr }}</p>
+{% endif %}
+
+<table class="detail-meta">
+    <tr><th>Début</th>        <td>{{ projet.Dstart ?? '—' }}</td></tr>
+    <tr><th>Clôture est.</th> <td>{{ projet.DClotEst ?? '—' }}</td></tr>
+    <tr><th>Budget</th>       <td>{{ projet.Budget is not null ? projet.Budget ~ ' €' : '—' }}</td></tr>
+</table>
+
+<h2>Tickets ({{ jobs|length }})</h2>
+
+<a href="{{ base }}/jobs/create?fk_projet={{ projet.Pk }}" class="btn btn-sm">+ Nouveau ticket</a>
+
+<table>
+    <thead>
+        <tr><th>#</th><th>Titre</th><th>Technicien</th><th>Statut</th><th>Priorité</th><th>Échéance</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    {% for j in jobs %}
+    <tr>
+        <td>{{ j.Pk }}</td>
+        <td>{{ j.Titre }}</td>
+        <td>{{ j.TechsNoms ?? '—' }}</td>
+        <td>{{ statuts[j.Statut] }}</td>
+        <td>{{ prios[j.Prior] }}</td>
+        <td>{{ j.Dech ?? '—' }}</td>
+        <td>
+            <a href="{{ base }}/jobs/edit/{{ j.Pk }}" class="btn btn-sm">Modifier</a>
+            <form method="post" action="{{ base }}/jobs/delete/{{ j.Pk }}" style="display:inline"
+                  onsubmit="return confirm('Supprimer ce ticket ?')">
+                <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7">Aucun ticket pour ce projet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
